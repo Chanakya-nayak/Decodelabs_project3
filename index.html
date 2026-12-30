@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyDesk - Interactive Elements</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-wrap">
+      <a href="#" class="brand">StudyDesk</a>
+
+      <nav class="nav-links js-nav-menu" aria-label="Main navigation">
+        <a href="#counter" class="nav-item js-nav-link">Counter</a>
+        <a href="#notes" class="nav-item js-nav-link">Quick Notes</a>
+        <a href="#faq" class="nav-item js-nav-link">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-outline js-theme-btn" aria-pressed="false">
+          Dark Mode
+        </button>
+
+        <button type="button" class="menu-toggle js-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>Daily Study Helper</h1>
+      <p>Track study rounds, save quick reminders, and test light or dark mode.</p>
+    </section>
+
+    <!-- Study round counter -->
+    <section id="counter" class="card">
+      <h2>Study Round Counter</h2>
+      <p class="sub-text">Target for today: 10 rounds</p>
+
+      <div class="counter-box">
+        <span class="counter-value js-count-display">0</span>
+        <div class="counter-controls">
+          <button type="button" class="btn-secondary js-dec-btn">- 1</button>
+          <button type="button" class="btn-primary js-inc-btn">+ 1</button>
+          <button type="button" class="btn-outline js-reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <p class="status-msg js-count-msg">Click +1 whenever you finish a study round.</p>
+    </section>
+
+    <!-- Dynamic notes list -->
+    <section id="notes" class="card">
+      <div class="card-head">
+        <h2>Quick Notes</h2>
+        <span class="badge js-note-total">Total: 0</span>
+      </div>
+
+      <form class="note-form js-note-form" novalidate>
+        <input
+          type="text"
+          class="text-input js-note-input"
+          placeholder="Type a task or reminder..."
+          maxlength="80"
+          aria-label="New note"
+        >
+        <button type="submit" class="btn-primary js-add-btn">Add</button>
+      </form>
+
+      <div class="form-meta">
+        <span class="error-text is-hidden js-note-error">Please type something first.</span>
+        <span class="char-count js-char-count">0 / 80</span>
+      </div>
+
+      <p class="empty-msg js-empty-msg">No notes added yet.</p>
+      <ul class="note-list js-note-list"></ul>
+    </section>
+
+    <!-- Collapsible FAQ section -->
+    <section id="faq" class="card">
+      <h2>Quick FAQ</h2>
+
+      <div class="faq-item js-faq-item">
+        <button type="button" class="faq-question js-faq-btn" aria-expanded="false">
+          <span>How does the counter limit work?</span>
+          <span class="faq-sign js-faq-sign">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>The counter goes from 0 up to 10. Once you hit 10, it highlights the target message and stops counting higher until you reset it.</p>
+        </div>
+      </div>
+
+      <div class="faq-item js-faq-item">
+        <button type="button" class="faq-question js-faq-btn" aria-expanded="false">
+          <span>Does dark mode stay on after refreshing?</span>
+          <span class="faq-sign js-faq-sign">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, the selected theme is saved in your browser's localStorage so it loads automatically next time you open the page.</p>
+        </div>
+      </div>
+
+      <div class="faq-item js-faq-item">
+        <button type="button" class="faq-question js-faq-btn" aria-expanded="false">
+          <span>Why do notes clear when I reload the page?</span>
+          <span class="faq-sign js-faq-sign">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Notes are kept in page memory (DOM nodes) to practice creating and removing elements dynamically without storing everything permanently.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Project 3 - Interactive Web Elements | Built by Chanakya</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
